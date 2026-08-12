@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Interactive Resume Builder</title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-file-lines"></i>
+
+            <div>
+
+                <h1>Resume Builder</h1>
+
+                <p>Build Your Professional Resume in Real Time</p>
+
+            </div>
+
+        </div>
+
+
+        <button class="theme-btn">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+        
+        <button class="save-btn" id="save-resume">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Save Resume
+        </button>
+
+        
+
+
+
+    </header>
+
+
+
+    <!-- ================= PROGRESS ================= -->
+
+    <section class="progress-section">
+
+        <div class="progress-info">
+
+            <span>Profile Completion</span>
+
+            <span id="progress-text">0%</span>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"></div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= MAIN CONTAINER ================= -->
+
+    <main class="container">
+
+
+        <!-- ================================================= -->
+        <!-- LEFT PANEL -->
+        <!-- ================================================= -->
+
+        <section class="form-section">
+
+            <div class="form-container">
+
+
+                <h2>Resume Details</h2>
+
+                <p>
+                    Fill in your information to generate a professional resume.
+                </p>
+
+
+
+                <!-- ================================================= -->
+                <!-- PERSONAL INFORMATION -->
+                <!-- ================================================= -->
+
+                <div class="form-group">
+
+                    <h3 class="form-title">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Personal Information
+
+                    </h3>
+
+
+
+                    <!-- PROFILE PHOTO -->
+
+                    <div class="photo-upload">
+
+                        <div class="photo-preview">
+
+                            <img
+                                id="profile-image"
+                                src="assets/images/default-profile.png"
+                                alt="Profile Photo">
+
+                        </div>
+
+
+                        <div class="photo-controls">
+
+                            <label
+                                for="profile-photo"
+                                class="upload-btn">
+
+                                <i class="fa-solid fa-camera"></i>
+
+                                Upload Photo
+
+                            </label>
+
+
+                            <input
+                                type="file"
+                                id="profile-photo"
+                                accept="image/*">
+
+
+                            <small>
+                                JPG, PNG or WEBP • Max 2MB
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="input-group">
+
+                        <label for="full-name">
+                            Full Name
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+
+                            <input
+                                type="text"
+                                id="full-name"
+                                placeholder="Enter your full name"
+                                autocomplete="name">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PROFESSIONAL TITLE -->
+
+                    <div class="input-group">
+
+                        <label for="job-title">
+                            Professional Title
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-briefcase"></i>
+
+
+                            <input
+                                type="text"
+                                id="job-title"
+                                placeholder="e.g. Backend Developer">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="input-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="your@email.com"
+                                autocomplete="email">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="input-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-phone"></i>
+
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="+91 XXXXX XXXXX"
+                                autocomplete="tel">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- LOCATION -->
+
+                    <div class="input-group">
+
+                        <label for="location">
+                            Location
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+
+                            <input
+                                type="text"
+                                id="location"
+                                placeholder="Lucknow, Uttar Pradesh">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- LINKEDIN -->
+
+                    <div class="input-group">
+
+                        <label for="linkedin">
+                            LinkedIn
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-brands fa-linkedin"></i>
+
+
+                            <input
+                                type="url"
+                                id="linkedin"
+                                placeholder="https://linkedin.com/in/username">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- GITHUB -->
+
+                    <div class="input-group">
+
+                        <label for="github">
+                            GitHub
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-brands fa-github"></i>
+
+
+                            <input
+                                type="url"
+                                id="github"
+                                placeholder="https://github.com/username">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PORTFOLIO -->
+
+                    <div class="input-group">
+
+                        <label for="portfolio">
+                            Portfolio Website
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-globe"></i>
+
+
+                            <input
+                                type="url"
+                                id="portfolio"
+                                placeholder="https://yourportfolio.com">
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- PROFESSIONAL SUMMARY -->
+                <!-- ================================================= -->
+
+                <div class="form-group">
+
+                    <h3 class="form-title">
+
+                        <i class="fa-solid fa-align-left"></i>
+
+                        Professional Summary
+
+                    </h3>
+
+
+                    <div class="input-group">
+
+                        <label for="summary">
+                            About You
+                        </label>
+
+
+                        <textarea
+                            id="summary"
+                            rows="6"
+                            placeholder="Write a short professional summary about yourself..."></textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- EDUCATION -->
+                <!-- ================================================= -->
+
+                <div class="form-group">
+
+                    <h3 class="form-title">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        Education
+
+                    </h3>
+
+
+                    <div id="education-container">
+
+
+                        <!-- EDUCATION ENTRY -->
+
+                        <div class="education-entry">
+
+
+                            <!-- DEGREE -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Degree / Course
+                                </label>
+
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-book"></i>
+
+
+                                    <input
+                                        type="text"
+                                        class="education-degree"
+                                        placeholder="e.g. B.Tech in Computer Science">
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- INSTITUTION -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Institution
+                                </label>
+
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-building-columns"></i>
+
+
+                                    <input
+                                        type="text"
+                                        class="education-institution"
+                                        placeholder="e.g. University Name">
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- DURATION -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Duration
+                                </label>
+
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-calendar"></i>
+
+
+                                    <input
+                                        type="text"
+                                        class="education-duration"
+                                        placeholder="e.g. 2024 - 2028">
+
+                                </div>
+
+                                
+
+                            </div>
+                            
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ADD EDUCATION -->
+
+                    <button
+                        type="button"
+                        id="add-education"
+                        class="add-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add Education
+
+                    </button>
+                    
+
+
+                </div>
+
+
+            </div>
+            <!-- ================= EXPERIENCE ================= -->
+
+            <div class="form-group">
+
+                <h3 class="form-title">
+
+                    <i class="fa-solid fa-briefcase"></i>
+
+                    Work Experience
+
+                </h3>
+
+                <div id="experience-container">
+
+                    <div class="experience-entry">
+
+                        <div class="input-group">
+
+                            <label>Job Title / Role</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-user-tie"></i>
+
+                                <input
+                                    type="text"
+                                    class="experience-role"
+                                    placeholder="e.g. Backend Developer Intern">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Company</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-building"></i>
+
+                                <input
+                                   type="text"
+                                    class="experience-company"
+                                    placeholder="e.g. ABC Technologies">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Duration</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-calendar"></i>
+
+                                <input
+                                    type="text"
+                                    class="experience-duration"
+                                    placeholder="e.g. June 2025 - August 2025">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="input-group">
+
+                            <label>Description</label>
+
+                            <textarea
+                                class="experience-description"
+                                rows="4"
+                                placeholder="Describe your responsibilities and achievements..."></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="add-experience"
+                    class="add-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Experience
+
+                </button>
+
+                <!-- ================= SKILLS ================= -->
+
+                <div class="form-group">
+
+                    <h3 class="form-title">
+
+                        <i class="fa-solid fa-code"></i>
+
+                        Skills
+
+                    </h3>
+
+                    <p class="form-description">
+                        Add your technical and professional skills.
+                    </p>
+
+
+                    <div class="skill-input-row">
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-star"></i>
+
+                            <input
+                                type="text"
+                                id="skill-input"
+                                placeholder="e.g. Python">
+
+                        </div>
+
+
+                        <select id="skill-level">
+
+                            <option value="Beginner">
+                                Beginner
+                            </option>
+
+                            <option value="Intermediate" selected>
+                                Intermediate
+                            </option>
+
+                            <option value="Advanced">
+                                Advanced
+                            </option>
+
+                            <option value="Expert">
+                                Expert
+                            </option>
+
+                        </select>
+
+
+                        <button
+                            type="button"
+                            id="add-skill"
+                            class="add-btn">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Add Skill
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- Added Skills -->
+
+                    <div
+                        id="skills-container"
+                        class="skills-container">
+
+                    </div>
+
+                </div>
+                <!-- ================= PROJECTS ================= -->
+
+                <div class="form-group">
+
+                    <h3 class="form-title">
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                        Projects
+
+                    </h3>
+
+                    <p class="form-description">
+                        Add your important projects and showcase your work.
+                    </p>
+
+
+                    <div id="projects-container">
+
+
+                        <!-- Project Entry -->
+
+                        <div class="project-entry">
+
+
+                            <!-- Project Name -->
+
+                            <div class="input-group">
+
+                                <label>
+                                     Project Name
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-diagram-project"></i>
+
+                                    <input
+                                        type="text"
+                                        class="project-name"
+                                        placeholder="e.g. Smart Medicine Reminder">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Technologies -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Technologies Used
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-code"></i>
+
+                                    <input
+                                        type="text"
+                                        class="project-tech"
+                                        placeholder="e.g. Python, Django, PostgreSQL">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Description -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Project Description
+                                </label>
+
+                                <textarea
+                                    class="project-description"
+                                    rows="4"
+                                    placeholder="Describe your project, features and your contribution..."></textarea>
+
+                            </div>
+
+
+                            <!-- GitHub -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    GitHub Link
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-brands fa-github"></i>
+
+                                    <input
+                                        type="url"
+                                        class="project-github"
+                                        placeholder="https://github.com/username/project">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Live Demo -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Live Demo Link
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-globe"></i>
+
+                                    <input
+                                        type="url"
+                                        class="project-demo"
+                                        placeholder="https://your-project.com">
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Add Project -->
+
+                    <button
+                        type="button"
+                        id="add-project"
+                        class="add-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add Project
+
+                    </button>
+
+                </div>
+                <!-- ================= CERTIFICATES ================= -->
+
+                <div class="form-group">
+
+                    <h3 class="form-title">
+
+                        <i class="fa-solid fa-certificate"></i>
+
+                        Certificates & Achievements
+
+                    </h3>
+
+                    <p class="form-description">
+                        Add your certificates, achievements and professional accomplishments.
+                    </p>
+
+
+                    <div id="certificates-container">
+
+                        <!-- Certificate Entry -->
+
+                        <div class="certificate-entry">
+
+
+                            <!-- Certificate Name -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Certificate / Achievement Name
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-award"></i>
+
+                                    <input
+                                        type="text"
+                                        class="certificate-name"
+                                        placeholder="e.g. Python Programming Certificate">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Organization -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Issuing Organization
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-building"></i>
+
+                                    <input
+                                        type="text"
+                                        class="certificate-organization"
+                                        placeholder="e.g. Deloitte">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Date -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Date
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-calendar"></i>
+
+                                    <input
+                                        type="text"
+                                        class="certificate-date"
+                                        placeholder="e.g. July 2026">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Certificate Link -->
+
+                            <div class="input-group">
+
+                                <label>
+                                    Certificate Link
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-link"></i>
+
+                                    <input
+                                        type="url"
+                                        class="certificate-link"
+                                        placeholder="https://example.com/certificate">
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Add Certificate -->
+
+                    <button
+                        type="button"
+                        id="add-certificate"
+                        class="add-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                            Add Certificate
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        
+
+
+        <!-- ================================================= -->
+        <!-- RIGHT PANEL - LIVE RESUME PREVIEW -->
+        <!-- ================================================= -->
+
+        <section class="preview-section">
+
+            <div class="resume-preview">
+
+
+                <!-- ================= RESUME HEADER ================= -->
+
+                <div class="resume-header">
+
+
+                    <img
+                        id="preview-profile-image"
+                        src="assets/images/default-profile.png"
+                        alt="Profile Photo">
+
+
+                    <div class="resume-header-info">
+
+
+                        <h1 id="preview-name">
+                            Your Name
+                        </h1>
+
+
+                        <h3 id="preview-title">
+                            Professional Title
+                        </h3>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= CONTACT INFORMATION ================= -->
+
+                <div class="resume-contact">
+
+
+                    <a
+                        id="preview-email"
+                        href="mailto:your@email.com">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        your@email.com
+
+                    </a>
+
+
+
+                    <a
+                        id="preview-phone"
+                        href="tel:+910000000000">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        +91 XXXXX XXXXX
+
+                    </a>
+
+
+
+                    <span id="preview-location">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Your Location
+
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- ================= SOCIAL LINKS ================= -->
+
+                <div class="resume-links">
+
+
+                    <a
+                        id="preview-linkedin"
+                        href="#"
+                        target="_blank">
+
+                        <i class="fa-brands fa-linkedin"></i>
+
+                        LinkedIn
+
+                    </a>
+
+
+
+                    <a
+                        id="preview-github"
+                        href="#"
+                        target="_blank">
+
+                        <i class="fa-brands fa-github"></i>
+
+                        GitHub
+
+                    </a>
+
+
+
+                    <a
+                        id="preview-portfolio"
+                        href="#"
+                        target="_blank">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        Portfolio
+
+                    </a>
+
+
+                </div>
+
+
+
+                <!-- ================= PROFESSIONAL SUMMARY PREVIEW ================= -->
+
+                <div class="resume-section">
+
+
+                    <h2>
+                        Professional Summary
+                    </h2>
+
+
+                    <p id="preview-summary">
+
+                        Your professional summary will appear here.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- ================= EDUCATION PREVIEW ================= -->
+
+                <div class="resume-section">
+
+
+                    <h2>
+                        Education
+                    </h2>
+
+
+                    <div id="education-preview">
+
+
+                        <div class="education-preview-item">
+
+
+                            <h3>
+                                B.Tech in Computer Science
+                            </h3>
+
+
+                            <p>
+                                University Name
+                            </p>
+
+
+                            <span>
+                                2024 - 2028
+                            </span>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+                <!-- ================= EXPERIENCE PREVIEW ================= -->
+
+                <div class="resume-section">
+
+                    <h2>Work Experience</h2>
+
+                    <div id="experience-preview">
+
+                        <div class="experience-preview-item">
+
+                            <h3>Job Title</h3>
+
+                            <h4>Company Name</h4>
+
+                            <span>Duration</span>
+
+                            <p>
+                                Your work experience description will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- ================= SKILLS PREVIEW ================= -->
+
+                <div class="resume-section">
+
+                    <h2>
+
+                        <i class="fa-solid fa-code"></i>
+
+                        Skills
+
+                    </h2>
+
+
+                    <div
+                        id="skills-preview"
+                        class="skills-preview">
+
+                        <p class="empty-message">
+                            Your skills will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+                <!-- ================= PROJECTS PREVIEW ================= -->
+
+                <div class="resume-section">
+
+                    <h2>
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                        Projects
+
+                    </h2>
+
+
+                    <div id="projects-preview">
+
+
+                        <div class="project-preview-item">
+
+                            <h3>
+                                Your Project Name
+                            </h3>
+
+                            <p class="project-tech-preview">
+                                Technologies
+                            </p>
+
+                            <p>
+                                Your project description will appear here.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+                <!-- ================= CERTIFICATES PREVIEW ================= -->
+
+                <div class="resume-section">
+
+                    <h2>
+
+                        <i class="fa-solid fa-certificate"></i>
+
+                        Certificates & Achievements
+
+                    </h2>
+
+
+                    <div id="certificates-preview">
+
+                        <p class="empty-message">
+                            Your certificates will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= RESUME TEMPLATES ================= -->
+
+                <div class="template-section">
+
+                    <div class="template-header">
+
+                        <div>
+                            <h3>
+                                <i class="fa-solid fa-palette"></i>
+                                Choose Resume Template
+                            </h3>
+
+                            <p>
+                                Select a professional design for your resume.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="template-options">
+
+                        <!-- Modern Template -->
+
+                        <button
+                            type="button"
+                            class="template-card active"
+                            data-template="modern">
+
+                            <div class="template-icon modern-icon">
+
+                                <i class="fa-solid fa-file-lines"></i>
+
+                            </div>
+
+                            <div class="template-info">
+
+                                <h4>Modern</h4>
+
+                                <span>
+                                    Clean & Professional
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-check template-check"></i>
+
+                        </button>
+
+
+                        <!-- Classic Template -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="classic">
+
+                            <div class="template-icon classic-icon">
+
+                                <i class="fa-solid fa-file"></i>
+
+                            </div>
+
+                            <div class="template-info">
+
+                                <h4>Classic</h4>
+
+                                <span>
+                                    Traditional & Elegant
+                                </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-check template-check"></i>
+
+                        </button>
+
+
+                        <!-- Minimal Template -->
+
+                        <button
+                            type="button"
+                            class="template-card"
+                            data-template="minimal">
+
+                            <div class="template-icon minimal-icon">
+
+                                <i class="fa-solid fa-align-left"></i>
+
+                            </div>
+
+                            <div class="template-info">
+
+                                <h4>Minimal</h4>
+
+                                    <span>
+                                        Simple & Clean
+                                    </span>
+
+                            </div>
+
+                            <i class="fa-solid fa-check template-check"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="resume-actions">
+
+                    <button
+                        type="button"
+                        id="download-pdf"
+                        class="action-btn download-btn">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        Download PDF
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="print-resume"
+                        class="action-btn print-btn">
+
+                        <i class="fa-solid fa-print"></i>
+
+                        Print Resume
+
+                    </button>
+
+                    <button id="clear-resume" class="clear-btn" type="button">
+                        <i class="fa-solid fa-trash"></i>
+                        Clear Resume
+                    </button>
+
+                </div>
+
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
